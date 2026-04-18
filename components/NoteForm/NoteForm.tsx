@@ -116,7 +116,7 @@ function NoteForm({ categories }: NoteFormProps) {
           id="tag"
           name="tag"
           className={css.select}
-          defaultValue={draft.tag}
+          value={draft.tag}
           onChange={handleChange}
         >
           {categories.map(category => (

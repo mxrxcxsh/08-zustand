@@ -21,7 +21,7 @@ export const useNoteDraftStore = create<NoteDraftStore>()(
       clearDraft: () => set({ draft: INITIAL_DRAFT }),
     }),
     {
-      name: 'note-darft',
+      name: 'note-draft',
     }
   )
 );
