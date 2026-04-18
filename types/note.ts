@@ -16,3 +16,9 @@ export type CreateNote = {
 export type Category = {
   tag: string;
 };
+
+export interface NewNoteData {
+  title: string;
+  content: string;
+  tag: string;
+}

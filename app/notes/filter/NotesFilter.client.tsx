@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 
@@ -7,8 +8,6 @@ import NoteList from '@/components/NoteList/NoteList';
 import Pagination from '@/components/Pagination/Pagination';
 import Empty from '@/components/Empty/Emty';
 import { fetchNotes } from '@/lib/api';
-import Modal from '@/components/Modal/Modal';
-import NoteForm from '@/components/NoteForm/NoteForm';
 import SearchBox from '@/components/SearchBox/SearchBox';
 import { useDebouncedCallback } from 'use-debounce';
 import css from '../NotesPage.module.css';
@@ -20,7 +19,6 @@ type NotesFilterClientProps = {
 export default function NotesFilterClient({ tag }: NotesFilterClientProps) {
   const [page, setPage] = useState(1);
   const perPage = 12;
-  const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [inputValue, setInputValue] = useState('');
 
@@ -58,17 +56,12 @@ export default function NotesFilterClient({ tag }: NotesFilterClientProps) {
             onPageChange={setPage}
           />
         )}
-        <button className={css.button} onClick={() => setIsOpen(true)}>
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
       {notes.length > 0 && <NoteList notes={notes} />}
       {notes.length === 0 && <Empty message="No notes found" />}
-      {isOpen && (
-        <Modal onClose={() => setIsOpen(false)}>
-          <NoteForm onClose={() => setIsOpen(false)} />
-        </Modal>
-      )}
     </div>
   );
 }
